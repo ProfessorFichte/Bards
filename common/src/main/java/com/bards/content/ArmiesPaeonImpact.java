@@ -21,8 +21,12 @@ public class ArmiesPaeonImpact implements SpellHandlers.CustomImpact {
             Entity target,
             SpellExecution.ImpactContext context
     ) {
+        var paeon = caster.getStatusEffect(BardsEffects.ARMYS_PAEON.entry);
+        if (paeon == null) {
+            return new SpellHandlers.ImpactResult(false, false);
+        }
         double highestDamageAttribute = CustomMethods.getHighestDamageAttribute(caster);
-        int effectAmplifier = caster.getStatusEffect(BardsEffects.ARMYS_PAEON.entry).getAmplifier() +1;
+        int effectAmplifier = paeon.getAmplifier() + 1;
         float damageMultiplier = BardsMod.tweaksConfig.value.armies_paeon_impact_multiplier * effectAmplifier;
 
         target.timeUntilRegen = 0;

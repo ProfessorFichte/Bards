@@ -36,17 +36,14 @@ import net.spell_power.api.SpellPower;
 import net.spell_power.api.SpellSchools;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 public class SpellthiefImpact implements SpellHandlers.CustomImpact {
 
     private static final Set<UUID> stealingCasters = new HashSet<>();
-    private static final Map<Identifier, List<RegistryEntry<Spell>>> mobSpellCache = new HashMap<>();
 
     private enum DeliveryType { PROJECTILE, CLOUD, METEOR, AREA, DIRECT }
 
@@ -106,16 +103,13 @@ public class SpellthiefImpact implements SpellHandlers.CustomImpact {
             }
         } else if (livingTarget instanceof ISpellCasterEntity) {
             Identifier entityTypeId = Registries.ENTITY_TYPE.getId(livingTarget.getType());
-            List<RegistryEntry<Spell>> mobSpells = mobSpellCache.computeIfAbsent(entityTypeId, id -> {
-                String prefix = "mob/" + id.getPath() + "/";
-                String ns = id.getNamespace();
-                Registry<Spell> spellRegistry = SpellRegistry.from(livingTarget.getWorld());
-                List<RegistryEntry<Spell>> result = new ArrayList<>();
-                spellRegistry.streamTags()
-                    .filter(tag -> tag.id().getNamespace().equals(ns) && tag.id().getPath().startsWith(prefix))
-                    .forEach(tag -> spellRegistry.getEntryList(tag).ifPresent(list -> list.forEach(result::add)));
-                return result.isEmpty() ? List.of() : List.copyOf(result);
-            });
+            String prefix = "mob/" + entityTypeId.getPath() + "/";
+            String ns = entityTypeId.getNamespace();
+            Registry<Spell> spellRegistry = SpellRegistry.from(livingTarget.getWorld());
+            List<RegistryEntry<Spell>> mobSpells = new ArrayList<>();
+            spellRegistry.streamTags()
+                .filter(tag -> tag.id().getNamespace().equals(ns) && tag.id().getPath().startsWith(prefix))
+                .forEach(tag -> spellRegistry.getEntryList(tag).ifPresent(list -> list.forEach(mobSpells::add)));
             if (!mobSpells.isEmpty()) {
                 stolenEntry = mobSpells.get(caster.getRandom().nextInt(mobSpells.size()));
             }

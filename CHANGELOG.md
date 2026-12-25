@@ -3,6 +3,13 @@
 All notable changes to Bard are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.3+1.21.1]
+
+### Fixed
+
+- Fixed a possible crash when Army's Paeon runs out right before its bonus damage hits
+- Fixed Spellthief stealing outdated mob spells after switching worlds or reloading datapacks
+
 ## [1.2.2+1.21.1]
 
 ### Changed
