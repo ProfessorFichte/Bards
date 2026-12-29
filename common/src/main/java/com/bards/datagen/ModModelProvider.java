@@ -163,10 +163,8 @@ public class ModModelProvider extends FabricModelProvider {
         textures.addProperty("layer0", MOD_ID + ":item/" + name);
         json.add("textures", textures);
 
-        // Add overrides for crossbow states
         JsonArray overrides = new JsonArray();
 
-        // Pulling override
         JsonObject pullingOverride = new JsonObject();
         JsonObject pullingPredicate = new JsonObject();
         pullingPredicate.addProperty("pulling", 1);
@@ -174,7 +172,6 @@ public class ModModelProvider extends FabricModelProvider {
         pullingOverride.addProperty("model", MOD_ID + ":item/" + name + "_pulling_0");
         overrides.add(pullingOverride);
 
-        // Pull states
         for (int i = 0; i <= 2; i++) {
             JsonObject pullOverride = new JsonObject();
             JsonObject pullPredicate = new JsonObject();
@@ -185,7 +182,6 @@ public class ModModelProvider extends FabricModelProvider {
             overrides.add(pullOverride);
         }
 
-        // Charged override
         JsonObject chargedOverride = new JsonObject();
         JsonObject chargedPredicate = new JsonObject();
         chargedPredicate.addProperty("charged", 1);
@@ -193,7 +189,6 @@ public class ModModelProvider extends FabricModelProvider {
         chargedOverride.addProperty("model", MOD_ID + ":item/" + name + "_arrow");
         overrides.add(chargedOverride);
 
-        // Firework override
         JsonObject fireworkOverride = new JsonObject();
         JsonObject fireworkPredicate = new JsonObject();
         fireworkPredicate.addProperty("charged", 1);
@@ -205,7 +200,6 @@ public class ModModelProvider extends FabricModelProvider {
         json.add("overrides", overrides);
         itemModelGenerator.writer.accept(modelId, () -> json);
 
-        // Generate pulling state models
         for (int i = 0; i <= 2; i++) {
             Identifier pullingModelId = Identifier.of(itemId.getNamespace(), "item/" + name + "_pulling_" + i);
             JsonObject pullingJson = new JsonObject();
@@ -216,7 +210,6 @@ public class ModModelProvider extends FabricModelProvider {
             itemModelGenerator.writer.accept(pullingModelId, () -> pullingJson);
         }
 
-        // Generate charged (arrow) model
         Identifier arrowModelId = Identifier.of(itemId.getNamespace(), "item/" + name + "_arrow");
         JsonObject arrowJson = new JsonObject();
         arrowJson.addProperty("parent", MOD_ID + ":item/" + name);
@@ -225,7 +218,6 @@ public class ModModelProvider extends FabricModelProvider {
         arrowJson.add("textures", arrowTextures);
         itemModelGenerator.writer.accept(arrowModelId, () -> arrowJson);
 
-        // Generate firework model
         Identifier fireworkModelId = Identifier.of(itemId.getNamespace(), "item/" + name + "_firework");
         JsonObject fireworkJson = new JsonObject();
         fireworkJson.addProperty("parent", MOD_ID + ":item/" + name);

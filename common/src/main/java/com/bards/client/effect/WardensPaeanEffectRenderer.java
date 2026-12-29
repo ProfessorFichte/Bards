@@ -20,7 +20,6 @@ public class WardensPaeanEffectRenderer implements CustomModelStatusEffect.Rende
     private static final float REFERENCE_HEIGHT = 1.8F;
     private static final float SPIN_SPEED = 1.2F;
     private static final float EXTRA_SCALE = 1.25F;
-    // The model sits slightly into the ground at its authored origin, so lift it clear of the feet.
     private static final float LIFT_HEIGHT = 0.5F;
 
     private final Identifier modelId;

@@ -81,7 +81,6 @@ public class BardsSounds {
     public static final Entry harp_crossbow_shoot = add(new Entry("harp_crossbow_shoot").variants(4));
     public static final Entry vicious_mockery = add(new Entry("vicious_mockery")).variants(3).travelDistance(travelDistanceSpellSounds);
     public static final Entry crescendo_launch = add(new Entry("crescendo_launch"));
-    //SONGS
     public static final Entry troubadours_minuet = add(new Entry("troubadours_minuet")).travelDistance(travelDistanceSpellSounds);
     public static final Entry wanderers_minuet = add(new Entry("wanderers_minuet")).variants(3).travelDistance(travelDistanceSpellSounds);
     public static final Entry tale_of_the_dragonslayer = add(new Entry("tale_of_the_dragonslayer")).variants(2).travelDistance(travelDistanceSpellSounds);
@@ -92,7 +91,6 @@ public class BardsSounds {
     public static final Entry canticle_of_the_tides = add(new Entry("canticle_of_the_tides")).variants(3).travelDistance(travelDistanceSpellSounds);
     public static final Entry hymn_of_the_golden_light = add(new Entry("hymn_of_the_golden_light")).variants(4).travelDistance(travelDistanceSpellSounds);
     public static final Entry song_of_the_turning_sky = add(new Entry("song_of_the_turning_sky")).variants(4).travelDistance(travelDistanceSpellSounds);
-    //LUTHIER SONGS
     public static final Entry troubadours_minuet_full = add(new Entry("troubadours_minuet_full"));
     public static final Entry wanderers_minuet_full = add(new Entry("wanderers_minuet_full"));
     public static final Entry tale_of_the_dragonslayer_full = add(new Entry("tale_of_the_dragonslayer_full"));

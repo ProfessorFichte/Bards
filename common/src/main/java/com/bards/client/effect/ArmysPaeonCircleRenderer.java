@@ -44,7 +44,6 @@ public class ArmysPaeonCircleRenderer implements CustomModelStatusEffect.Rendere
         CustomModels.render(RENDER_LAYER, itemRenderer, modelIdCircle, matrixStack, vertexConsumers, light, livingEntity.getId());
         matrixStack.pop();
 
-        // Note Renderer
         var direction = camera.getPos().subtract(livingEntity.getPos()).normalize().multiply(livingEntity.getWidth() * 0.5F);
         float noteTime = time * 0.05F;
         float noteFloatOffset = 1.225F + 0.325F * (float) Math.sin(noteTime);

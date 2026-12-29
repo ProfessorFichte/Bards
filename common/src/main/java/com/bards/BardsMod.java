@@ -67,7 +67,6 @@ public final class BardsMod {
             tweaksConfig.value.ignore_items_required_mods = true;
         }
         if (!Platform.util().isModLoaded("lithostitched")) {
-            // Only inject the village if the Lithostitched is not present
             StructurePoolAPI.injectAll(BardsMod.villageConfig.value);
         }
     }

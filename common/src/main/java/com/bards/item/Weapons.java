@@ -81,13 +81,11 @@ public class Weapons {
     private static final String BETTER_NETHER = "betternether";
     private static final String LNE = "loot_n_explore";
     private static final String ARSENAL = "arsenal";
-    // Rapiers
     private static final float rapier_attack_speed = -2.0F;
     private static Weapon.Entry rapier(String name, Weapon.CustomMaterial material, float damage) {
         return meleeEntry(name, material, SpellSwordItem::new, new WeaponConfig(damage, rapier_attack_speed), Equipment.WeaponType.SWORD)
                 .spellContainer(SpellContainers.forMeleeWeapon().withSpellId(MrpgLibSpells.puncture.id()));
     }
-    // Spell power weapon balancing
     private static final float STEP            = 0.5F;
     private static final float BASE_START      = 3.0F;
     private static final float LUTE_ARC_START  = round05(BASE_START);
@@ -121,7 +119,6 @@ public class Weapons {
                 .attribute(AttributeModifier.bonus(SpellSchools.ARCANE.id, tier(LYRE_ARC_START, tier)))
                 .attribute(AttributeModifier.bonus(SpellSchools.HEALING.id, tier(LYRE_HEAL_START, tier)));
     }
-    /// RAPIERS
     public static final Weapon.Entry golden_rapier = rapier("golden_rapier",
             Weapon.CustomMaterial.matching(ToolMaterials.GOLD, () -> Ingredient.ofItems(Items.GOLD_INGOT)), 2.1F)
             .translatedName("Golden Rapier")
@@ -138,7 +135,6 @@ public class Weapons {
             Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, () -> Ingredient.ofItems(Items.NETHERITE_INGOT)), 5.9F)
             .translatedName("Netherite Rapier")
             .loot(Equipment.LootProperties.of(3));
-    /// LUTES
     public static final Weapon.Entry wooden_lute = lute("wooden_lute",
             Weapon.CustomMaterial.matching(ToolMaterials.IRON, () -> Ingredient.ofItems(Items.IRON_INGOT)), 4.0F, 0)
             .translatedName("Wooden Lute")
@@ -151,7 +147,6 @@ public class Weapons {
             Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, () -> Ingredient.ofItems(Items.NETHERITE_INGOT)), 8.0F, 2)
             .translatedName("Netherite Lute")
             .loot(Equipment.LootProperties.of(3));
-    /// LYRES
     public static final Weapon.Entry golden_lyre = lyre("golden_lyre",
             Weapon.CustomMaterial.matching(ToolMaterials.IRON, () -> Ingredient.ofItems(Items.GOLD_INGOT)), 0)
             .translatedName("Golden Lyre")
@@ -164,8 +159,7 @@ public class Weapons {
             Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, () -> Ingredient.ofItems(Items.NETHERITE_INGOT)), 2)
             .translatedName("Netherite Lyre")
             .loot(Equipment.LootProperties.of(3));
-    ///HARP CROSSBOW
-    // Pull time in seconds added on top of the base crossbow pull time (Rapid=0F, Heavy=0.75F)
+    // Pull time in seconds, added on top of the base crossbow pull time.
     private static final float PULL_TIME_HARP_CROSSBOW = 0.2F;
     private static final float VELOCITY_HARP_CROSSBOW = 0F;
     // ~20% damage penalty vs Rapid Crossbow per tier (extra 2 arrows + spell power compensate)
@@ -198,7 +192,6 @@ public class Weapons {
             .translatedName("Netherite Harp Crossbow");
 
 
-    /// REGISTRY
     private static final float rapier_t5_attack_damage = 6.7F;
     private static final float lute_t5_attack_damage = 10;
     public static Weapon.Entry uniqueRapier0;

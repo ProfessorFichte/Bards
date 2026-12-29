@@ -15,7 +15,7 @@ public class BardSkillColors {
     public static final Color canticle_of_the_tides = SpellBuilderHelper.CYAN;
     public static final Color magical_ballad = Color.ARCANE;
     public static final Color vicious_mockery = Color.RAGE;
-    public static final Color wardens_paean = SpellBuilderHelper.CYAN; /// USE A DARK BLUE INSTEAD
+    public static final Color wardens_paean = SpellBuilderHelper.CYAN;
     public static final Color encore = SpellBuilderHelper.CYAN;
     public static final Color armys_paeon = SpellBuilderHelper.GOLD;
     public static final Color crescendo = SpellBuilderHelper.GOLD;

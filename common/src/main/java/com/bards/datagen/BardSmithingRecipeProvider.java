@@ -23,10 +23,6 @@ public class BardSmithingRecipeProvider extends SmithingRecipeGenerator {
 
     @Override
     public void generate() {
-        // ==========================================
-        // NETHERITE UPGRADES
-        // ==========================================
-        // WEAPONS
         createSimpleSmithingRecipe(
                 "netherite_rapier",
                 Weapons.diamond_rapier.item(),
@@ -55,9 +51,6 @@ public class BardSmithingRecipeProvider extends SmithingRecipeGenerator {
                 Items.NETHERITE_INGOT,
                 Weapons.netherite_harp_crossbow.item()
         );
-        // ====================
-        // BETTERNETHER (Ruby)
-        // ====================
         var rubyRapier = Weapons.meleeEntries.stream()
                 .filter(e -> e.id().getPath().equals("ruby_rapier"))
                 .findFirst().map(e -> e.item()).orElse(null);
@@ -101,10 +94,6 @@ public class BardSmithingRecipeProvider extends SmithingRecipeGenerator {
                     "betternether"
             );
         }
-        /// ARMOR
-        // ====================
-        // ARMOR UPGRADES - TROUBADOUR TO Netherite TROUBADOUR
-        // ====================
         createSimpleArmorSetUpgrade(
                 "smithing",
                 Armors.troubadourArmorSet.armorSet(),
@@ -113,12 +102,7 @@ public class BardSmithingRecipeProvider extends SmithingRecipeGenerator {
                 Armors.netheriteTroubadourArmorSet.armorSet()
         );
 
-        // ====================
-        // ARMOR UPGRADES - Netherite Troubadour TO Storyteller
-        // ====================
-
         if (Armors.storytellerArmorSet != null) {
-            // From Netherite Troubadour to Storyteller
             Identifier upgradeCrystal = Identifier.of("mrpg_lib", "virtuoso_upgrade_crystal");
             createSmithingTransformRecipe(
                     "smithing_storyteller_head_netherite_troubadour_head",
@@ -153,9 +137,6 @@ public class BardSmithingRecipeProvider extends SmithingRecipeGenerator {
                     "armory_rpgs"
             );
 
-            // ====================
-            // LOOT N EXPLORE -UPGRADES
-            // ====================
             var glacialrapier = Weapons.meleeEntries.stream()
                     .filter(e -> e.id().getPath().equals("glacial_rapier"))
                     .findFirst().map(e -> e.item()).orElse(null);
@@ -259,9 +240,6 @@ public class BardSmithingRecipeProvider extends SmithingRecipeGenerator {
                         "loot_n_explore"
                 );
             }
-            // ====================
-            // ARMOR UPGRADES - troubadour TO storyteller
-            // ====================
             createSmithingTransformRecipe(
                     "smithing_storyteller_head_troubadour_head",
                     (Item) Armors.troubadourArmorSet.armorSet().head,

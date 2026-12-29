@@ -39,9 +39,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void generate(RecipeExporter exporter) {
-        // ==========================================
-        // BLOCKS
-        // ==========================================
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, BardBlocks.MUSIC_STAND.item())
                 .pattern("G G")
                 .pattern("SBS")
@@ -52,9 +49,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 .input('B', Items.BOOK)
                 .criterion(hasItem(Items.BOOK), conditionsFromItem(Items.BOOK))
                 .offerTo(exporter, Identifier.of(MOD_ID, "music_stand_block"));
-        // ==========================================
-        // RAPIERS
-        // ==========================================
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Weapons.iron_rapier.item())
                 .pattern("  W")
                 .pattern(" W ")
@@ -87,9 +81,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 'R', "minecraft:leather",
                 "betterend");
 
-        // ==========================================
-        // LUTES
-        // ==========================================
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Weapons.wooden_lute.item())
                 .pattern(" AR")
                 .pattern("WRA")
@@ -109,9 +100,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.DIAMOND), conditionsFromItem(Items.DIAMOND))
                 .offerTo(exporter, Identifier.of(MOD_ID, "diamond_lute"));
 
-        // ==========================================
-        // LYRES
-        // ==========================================
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Weapons.golden_lyre.item())
                 .pattern("WRW")
                 .pattern("WRW")
@@ -136,9 +124,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 'R', "betterend:crystal_shards",
                 "betterend");
 
-        // ==========================================
-        // HARP CROSSBOWS
-        // ==========================================
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Weapons.harp_crossbow.item())
                 .pattern("GGG")
                 .pattern("SSS")
@@ -158,8 +143,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 .input('C', Items.TRIPWIRE_HOOK)
                 .criterion(hasItem(Items.TRIPWIRE_HOOK), conditionsFromItem(Items.TRIPWIRE_HOOK))
                 .offerTo(exporter, Identifier.of(MOD_ID, "diamond_harp_crossbow"));
-        //// ARMOR
-        //HATS
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) Armors.entertainerArmorSet.armorSet().head)
                 .pattern("  A")
                 .pattern("BCB")
@@ -178,7 +161,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 .input('C', Items.GOLD_INGOT)
                 .criterion(hasItem(Items.RABBIT_HIDE), conditionsFromItem(Items.RABBIT_HIDE))
                 .offerTo(exporter, Identifier.of(Armors.troubadourArmorSet.armorSet().head.toString()));
-        //CHESTS
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) Armors.entertainerArmorSet.armorSet().chest)
                 .pattern("A A")
                 .pattern("BBB")
@@ -197,7 +179,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 .input('C', Items.GOLD_INGOT)
                 .criterion(hasItem(Items.RABBIT_HIDE), conditionsFromItem(Items.RABBIT_HIDE))
                 .offerTo(exporter, Identifier.of(Armors.troubadourArmorSet.armorSet().chest.toString()));
-        //LEGS
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) Armors.entertainerArmorSet.armorSet().legs)
                 .pattern("BAB")
                 .pattern("C C")
@@ -216,7 +197,6 @@ public class BardRecipeProvider extends FabricRecipeProvider {
                 .input('C', Items.GOLD_INGOT)
                 .criterion(hasItem(Items.RABBIT_HIDE), conditionsFromItem(Items.RABBIT_HIDE))
                 .offerTo(exporter, Identifier.of(Armors.troubadourArmorSet.armorSet().legs.toString()));
-        //FEET
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) Armors.entertainerArmorSet.armorSet().feet)
                 .pattern("C C")
                 .pattern("A A")
@@ -237,9 +217,8 @@ public class BardRecipeProvider extends FabricRecipeProvider {
     private void createConditionalShapedRecipe(RecipeExporter exporter, String name, RecipeCategory category,
                                                String resultId, String[] pattern,
                                                char key, String ingredientId, char key2, String ingredientId2, String requiredMod) {
-        // The required mod (e.g. betterend) isn't present during datagen, so its items don't resolve here.
-        // We fall back to a vanilla stand-in to build valid recipe JSON; the recipe only actually loads
-        // at runtime (via the resource condition below) when the required mod - and its real items - are present.
+        // Items of a missing mod don't resolve during datagen, so a vanilla item stands in.
+        // The recipe only loads when the required mod is present.
         var conditionalExporter = withConditions(exporter, ResourceConditions.allModsLoaded(requiredMod));
 
         Item result = getOrFallback(Identifier.of(resultId), Items.BARRIER);

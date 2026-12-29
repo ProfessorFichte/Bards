@@ -129,10 +129,8 @@ public class BardsSpells {
                 .withEquipmentOverride(EquipmentSlot.MAINHAND, "#" + BardTags.HARP_CROSSBOWS.id().toString(), "bards_rpg:harp_release");
     }
 
-    /// V1 `ParticleBatch.count` below 1 was the probability of spawning a SINGLE particle,
-    /// on the one-shot and per-tick paths alike. V2 reads a fractional count as an emission
-    /// period and ignores it entirely at a one-shot site, so `count(1).chance(c)` is the
-    /// exact equivalent at both kinds of site.
+    // A count below 1 is read as an emission period and ignored for one-shot batches,
+    // so the probability goes into `chance` instead.
     private static void musicCount(ParticleGroup.Batch batch, float count) {
         if (count < 1F) {
             batch.count(1F).chance(count);
@@ -228,7 +226,6 @@ public class BardsSpells {
         deadCondition.health_percent_above = 0.51F;
         return deadCondition;
     }
-    /// WEAPON SKILLS
     public static float songWithoutHealDmg = 0.5F;
     public static  float songWithHealDmg = 0.35F;
     public static  float songHealing = 0.05F;
@@ -240,7 +237,7 @@ public class BardsSpells {
         var id = Identifier.of(MOD_ID, "troubadours_minuet");
         var title = "Troubadour's Minuet";
         var buffEffect = BardsEffects.TROUBADOURS_MINUET;
-        // Sole modifier (damage taken), stored negative - `ABS` keeps the "reduces ... by" phrasing positive.
+        // Stored negative, `ABS` keeps the "reduces ... by" phrasing positive.
         var description = "Minuet that deals {damage} damage to enemies, heals allies by {heal} and reduces incoming damage by "
                 + TooltipTokens.effect(buffEffect.id, 0, null, TooltipTokens.Format.ABS) + ". " +
                 "Can be stacked {effect_amplifier_cap} times.";
@@ -451,7 +448,7 @@ public class BardsSpells {
         var buffEffect = BardsEffects.SONG_OF_THE_TURNING_SKY;
         var id = Identifier.of(MOD_ID, "song_of_the_turning_sky");
         var title = buffEffect.title;
-        // Sole modifier (damage taken), stored negative - `ABS` keeps the "Reduces ... by" phrasing positive.
+        // Stored negative, `ABS` keeps the "Reduces ... by" phrasing positive.
         var description = "Periodic song that deals {damage} damage to enemies. Heals allies by {heal} if they're below 50%% health. Reduces damage taken by "
                 + TooltipTokens.effect(buffEffect.id, 0, null, TooltipTokens.Format.ABS)
                 + " per stack if the ally is above 50%% health.";
@@ -501,7 +498,6 @@ public class BardsSpells {
         return new Entry(id, spell, title, description)
                 .weaponGroup(WeaponGroup.OCEAN_LYRE);
     }
-    // ACTIVE SPELLS
     public static final Entry magical_ballad = add(magical_ballad());
     private static Entry magical_ballad() {
         var id = Identifier.of(MOD_ID, "magical_ballad");
@@ -888,7 +884,6 @@ public class BardsSpells {
 
         return new Entry(id, spell, title, description).book(Book.BARD);
     }
-    /// HELPER IMPACTS
     public static final Entry armys_paeon_impact = add(armys_paeon_impact());
     private static Entry armys_paeon_impact() {
         var id = Identifier.of(MOD_ID, "helper/armys_paeon_impact");
@@ -996,7 +991,6 @@ public class BardsSpells {
 
         return new Entry(id, spell, title, description);
     }
-    /// MODIFIERS
     public static final Entry improved_encore= add(improved_encore());
     private static Entry improved_encore() {
         var id = Identifier.of(MOD_ID, "improved_encore");
@@ -1022,7 +1016,6 @@ public class BardsSpells {
 
         return new Entry(id, spell, title, description);
     }
-    /// PASSIVE SPELLS
     public static Entry spellthief = add(spellthief());
     private static Entry spellthief() {
         var id = Identifier.of(MOD_ID, "spellthief");
@@ -1165,10 +1158,8 @@ public class BardsSpells {
         var id = Identifier.of(MOD_ID, "starshots");
         var effect = BardsEffects.ASTRAL_SHOTS;
         var title = "Astral Shooting";
-        // `{bonus}` stays render-time custom - see `registerTooltipTokens()`. A declarative
-        // `{effect|...}` token can't reproduce it: the modifier is ADD_MULTIPLIED_TOTAL, whose
-        // rendering subtracts 1 from the value, and `Format.ABS` takes the absolute value *before*
-        // that offset - so it would print "-80%" where this spell has always shown "80%".
+        // An `{effect|...}` token would show "-80%", because ADD_MULTIPLIED_TOTAL renders as value - 1.
+        // `Format.ABS` doesn't help, it is applied before that offset.
         var description = "Arrow hits have {trigger_chance_1} chance to enhance your arrows with astral magic for {stash_duration} sec, dealing extra {damage} magic damage. Your overall pull time is heavily increased by {bonus}. ";
 
         var spell = SpellBuilder.createSpellPassive();
@@ -1238,12 +1229,8 @@ public class BardsSpells {
     }
 
     public static void registerTooltipTokens() {
-        // Astral Shots' modifier is ADD_MULTIPLIED_TOTAL: `TooltipTokens.bonus` renders it as
-        // `percent(value - 1)`, i.e. "-80%" for a configured 0.2. The description phrases it as an
-        // increase, so the sign is stripped - which `Format.ABS` cannot do (it takes the absolute value
-        // before the -1 offset). Since RWA 3.0.0, this is a HASTE modifier (not PULL_TIME) with the sign
-        // flipped to reproduce the same slowdown - abs() here keeps the displayed magnitude ("80%")
-        // unchanged regardless of that sign flip.
+        // ADD_MULTIPLIED_TOTAL renders as value - 1, so the sign is stripped here.
+        // `Format.ABS` can't do that, it is applied before that offset.
         TooltipTokens.registerCustom(starshots.id(), args -> {
             var modifier = BardsEffects.ASTRAL_SHOTS.config().firstModifier();
             var bonus = TooltipTokens.bonus(Math.abs(modifier.value), modifier.operation);

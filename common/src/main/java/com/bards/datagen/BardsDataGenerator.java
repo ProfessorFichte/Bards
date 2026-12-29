@@ -125,7 +125,6 @@ public class BardsDataGenerator implements DataGeneratorEntrypoint {
                 translationBuilder.add(entry.effect.getTranslationKey(), entry.title);
                 translationBuilder.add(entry.effect.getTranslationKey() + ".description", entry.description);
             });
-            // Advancements
             for (var entry : BardAdvancementProvider.getEntries()) {
                 translationBuilder.add(entry.titleKey(), entry.title());
                 translationBuilder.add(entry.descriptionKey(), entry.description());
@@ -134,9 +133,7 @@ public class BardsDataGenerator implements DataGeneratorEntrypoint {
                 translationBuilder.add(entry.titleKey(), entry.title());
                 translationBuilder.add(entry.descriptionKey(), entry.description());
             }
-            // Equipment Set
             translationBuilder.add("equipment_set." + MOD_ID + ".storyteller", "The Storyteller");
-            ///Entities
             translationBuilder.add("entity.minecraft.villager.luthier", "Luthier");
             translationBuilder.add("entity.minecraft.villager:luthier", "Luthier");
         }
