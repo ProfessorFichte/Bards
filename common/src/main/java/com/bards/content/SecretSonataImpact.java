@@ -11,6 +11,7 @@ import net.spell_engine.api.spell.event.SpellHandlers;
 import net.spell_engine.api.spell.registry.SpellRegistry;
 import net.spell_engine.fx.ReleaseFx;
 import net.spell_engine.internals.SpellExecution;
+import net.spell_engine.internals.SpellModifiers;
 import net.spell_engine.internals.impact.SpellImpacts;
 import net.spell_engine.internals.target.SpellTarget;
 import net.spell_power.api.SpellPower;
@@ -23,15 +24,12 @@ import static com.bards.BardsMod.MOD_ID;
 public class SecretSonataImpact implements SpellHandlers.CustomImpact {
 
     private static final TagKey<Spell> SONGS_TAG = TagKey.of(SpellRegistry.KEY, Identifier.of(MOD_ID, "songs"));
-    // All songs are authored with amplifier=1, apply_mode=ADD, amplifier_cap 4-5 and
-    // amplifier_cap_power_multiplier=0.15, so direct casting can stack a song up to Level 5-6.
-    // Borrowed songs are floored at Level 1 (cap 0) with only a small power-scaled ceiling
-    // (0.1, below the source songs' own 0.15) so a maxed-power caster still gets a token bonus
-    // without approaching what dedicated single-song builds reach.
+    // Direct casts can stack a song up to level 5 or 6.
+    // Borrowed songs start at level 1 with a small cap, so they never reach what single-song builds do.
     private static final int BORROWED_AMPLIFIER_CAP = 0;
     private static final float BORROWED_AMPLIFIER_CAP_MULTIPLIER = 0.1F;
 
-    private static List<Spell.Impact> withCappedStatusEffectAmplifiers(List<Spell.Impact> original) {
+    private static List<Spell.Impact> withCappedStatusEffectAmplifiers(List<Spell.Impact> original, float extraSeconds) {
         var result = new ArrayList<Spell.Impact>(original.size());
         for (var impact : original) {
             if (impact.action.type == Spell.Impact.Action.Type.STATUS_EFFECT && impact.action.status_effect != null) {
@@ -54,16 +52,13 @@ public class SecretSonataImpact implements SpellHandlers.CustomImpact {
                 var src = impact.action.status_effect;
                 var se = new Spell.Impact.Action.StatusEffect();
                 se.effect_id = src.effect_id;
-                se.duration = src.duration;
+                se.duration = src.duration + extraSeconds;
                 se.amplifier = Math.min(src.amplifier, BORROWED_AMPLIFIER_CAP);
                 se.amplifier_power_multiplier = 0;
                 se.amplifier_cap = BORROWED_AMPLIFIER_CAP;
                 se.amplifier_cap_power_multiplier =BORROWED_AMPLIFIER_CAP_MULTIPLIER;
                 se.refresh_duration = src.refresh_duration;
-                // Forcing SET (instead of copying the source song's own ADD) is what actually
-                // stops the exploit: ADD lets repeated Secret Sonata casts climb the same way
-                // repeated direct casts of one song do, which is how a caster could stack every
-                // song's effect to its cap "for free". SET re-applies the same floor each time.
+                // SET instead of the song's own ADD, otherwise repeated casts would stack every song to its cap.
                 se.apply_mode = Spell.Impact.Action.StatusEffect.ApplyMode.SET;
                 se.apply_limit = src.apply_limit;
                 se.show_particles = src.show_particles;
@@ -123,7 +118,7 @@ public class SecretSonataImpact implements SpellHandlers.CustomImpact {
                     .target(SpellTarget.FocusMode.DIRECT);
 
             var originalImpacts = selectedSpell.impacts;
-            selectedSpell.impacts = withCappedStatusEffectAmplifiers(originalImpacts);
+            selectedSpell.impacts = withCappedStatusEffectAmplifiers(originalImpacts, extraEffectSeconds(caster, spell, selected, context));
             try {
                 SpellImpacts.performImpacts(caster.getWorld(), caster, target, caster, selected,
                         selectedSpell.impacts, ctx, false, null);
@@ -133,5 +128,21 @@ public class SecretSonataImpact implements SpellHandlers.CustomImpact {
         }
 
         return new SpellHandlers.ImpactResult(true, false);
+    }
+
+    private static float extraEffectSeconds(LivingEntity caster, RegistryEntry<Spell> sonata, RegistryEntry<Spell> song,
+                                            SpellExecution.ImpactContext context) {
+        var effect = new Spell.Impact();
+        effect.action = new Spell.Impact.Action();
+        effect.action.type = Spell.Impact.Action.Type.STATUS_EFFECT;
+        // Modifiers for all songs already reach the borrowed song on their own.
+        var ofSong = SpellModifiers.of(caster, song, null);
+        var seconds = 0F;
+        for (var modifier : SpellModifiers.ofImpact(caster, sonata, effect, context.chargeModifier())) {
+            if (!ofSong.contains(modifier)) {
+                seconds += modifier.effect_duration_add;
+            }
+        }
+        return seconds;
     }
 }
